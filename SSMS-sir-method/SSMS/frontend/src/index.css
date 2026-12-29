@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  @apply bg-ink text-slate-100 font-sans antialiased;
+}
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  @apply bg-cyan-400/30 text-white;
+}
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_40px_rgba(0,0,0,.45)];
+}
+.inp {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50;
+}
+.inp option {
+  @apply bg-slate-900 text-slate-100;
+}
+select option {
+  @apply bg-slate-900 text-slate-100;
+}
+.recharts-default-tooltip {
+  background-color: rgba(
+    5,
+    11,
+    29,
+    0.97
+  ) !important;
+  border: 1px solid rgba(103, 173, 255, 0.28) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important;
+  color: #f8fafc !important;
+}
+.recharts-tooltip-label {
+  color: #f8fafc !important;
+}
+.recharts-tooltip-item {
+  color: #e2e8f0 !important;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:brightness-110 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300;
+}
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm border border-white/10 hover:bg-white/10;
+}
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .drift {
+    animation: none !important;
+  }
+}
